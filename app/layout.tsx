@@ -24,6 +24,7 @@ const rajdhani = Rajdhani({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'),
   title: 'SINVERSE DOOMSDAY | The End Is Just The Beginning',
   description:
     'Enter SINVERSE DOOMSDAY — a futuristic celebration of hackathons, esports, comic-con, cosplay, music, and dance. Register for the ultimate event on 31 January 2027.',
