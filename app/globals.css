@@ -1,26 +1,136 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-void: #030504;
+  --bg-charcoal: #080d0a;
+  --bg-forest: #0a1710;
+  --accent-neon: #39ff14;
+  --accent-electric: #00ff88;
+  --text-primary: #f5f5f5;
+  --text-muted: #89918c;
+  --border-metallic: #252a27;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--bg-void);
+  --color-foreground: var(--text-primary);
+  --color-neon: var(--accent-neon);
+  --color-electric: var(--accent-electric);
+  --color-charcoal: var(--bg-charcoal);
+  --color-forest: var(--bg-forest);
+  --color-muted: var(--text-muted);
+  --color-metallic: var(--border-metallic);
+  --font-display: var(--font-orbitron);
+  --font-sans: var(--font-space-grotesk);
+  --font-tech: var(--font-rajdhani);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  background-color: #030504;
+  color: #f5f5f5;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #030504;
+  color: #f5f5f5;
+  font-family: var(--font-space-grotesk), system-ui, sans-serif;
+  overflow-x: hidden;
+  selection-background-color: rgba(57, 255, 20, 0.25);
+}
+
+::selection {
+  background: rgba(57, 255, 20, 0.28);
+  color: #f5f5f5;
+}
+
+.font-display {
+  font-family: var(--font-orbitron), sans-serif;
+}
+
+.font-tech {
+  font-family: var(--font-rajdhani), sans-serif;
+}
+
+/* Holographic & Glassmorphism Surfaces */
+.glass-panel {
+  background: linear-gradient(
+    145deg,
+    rgba(10, 23, 16, 0.72) 0%,
+    rgba(8, 13, 10, 0.88) 100%
+  );
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(57, 255, 20, 0.16);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 rgba(57, 255, 20, 0.08);
+}
+
+.neon-glow-text {
+  text-shadow: 0 0 18px rgba(57, 255, 20, 0.45),
+    0 0 42px rgba(0, 255, 136, 0.2);
+}
+
+.neon-border-hover {
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.neon-border-hover:hover {
+  border-color: rgba(57, 255, 20, 0.6);
+  box-shadow: 0 0 28px rgba(57, 255, 20, 0.18),
+    inset 0 0 18px rgba(0, 255, 136, 0.08);
+}
+
+/* Subtle CRT / Holographic Scanlines */
+.scanline-overlay {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(57, 255, 20, 0.03) 0px,
+    rgba(57, 255, 20, 0.03) 1px,
+    transparent 1px,
+    transparent 4px
+  );
+  pointer-events: none;
+}
+
+/* Subtle Cyber Grid */
+.cyber-grid {
+  background-image: linear-gradient(
+      to right,
+      rgba(57, 255, 20, 0.05) 1px,
+      transparent 1px
+    ),
+    linear-gradient(to bottom, rgba(57, 255, 20, 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Glitch Keyframes (subtle, accessible) */
+@keyframes glitch-jitter {
+  0%,
+  92%,
+  100% {
+    transform: translate(0);
+    text-shadow: 0 0 18px rgba(57, 255, 20, 0.45);
+  }
+  94% {
+    transform: translate(-1.5px, 0.5px);
+    text-shadow: 2px 0 rgba(0, 255, 136, 0.7), -2px 0 rgba(57, 255, 20, 0.7);
+  }
+  96% {
+    transform: translate(1.5px, -0.5px);
+    text-shadow: -2px 0 rgba(0, 255, 136, 0.7), 2px 0 rgba(57, 255, 20, 0.7);
+  }
+}
+
+.glitch-subtle {
+  animation: glitch-jitter 6s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .glitch-subtle {
+    animation: none;
+  }
 }
