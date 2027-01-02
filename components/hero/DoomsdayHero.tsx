@@ -198,7 +198,7 @@ export function DoomsdayHero() {
       {!reducedMotion && (
         <canvas
           ref={canvasRef}
-          className="absolute inset-0 h-full w-full block"
+          className="cinematic-grade absolute inset-0 h-full w-full block"
           aria-hidden="true"
         />
       )}

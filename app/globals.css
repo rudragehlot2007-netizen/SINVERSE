@@ -52,18 +52,27 @@ body {
   font-family: var(--font-rajdhani), sans-serif;
 }
 
-/* Holographic & Glassmorphism Surfaces */
+/* Holographic & Glassmorphism Surfaces with Ambient Occlusion + Specular Rim */
 .glass-panel {
-  background: linear-gradient(
-    145deg,
-    rgba(10, 23, 16, 0.72) 0%,
-    rgba(8, 13, 10, 0.88) 100%
-  );
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(57, 255, 20, 0.16);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65),
-    inset 0 1px 0 rgba(57, 255, 20, 0.08);
+  position: relative;
+  background: radial-gradient(
+      120% 80% at 50% 0%,
+      rgba(57, 255, 20, 0.05) 0%,
+      transparent 55%
+    ),
+    linear-gradient(
+      155deg,
+      rgba(12, 26, 18, 0.78) 0%,
+      rgba(6, 10, 8, 0.92) 100%
+    );
+  backdrop-filter: blur(16px) saturate(120%);
+  -webkit-backdrop-filter: blur(16px) saturate(120%);
+  border: 1px solid rgba(57, 255, 20, 0.18);
+  box-shadow:
+    0 28px 65px -12px rgba(0, 0, 0, 0.88),
+    0 10px 24px -8px rgba(0, 0, 0, 0.75),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    inset 0 0 30px rgba(57, 255, 20, 0.035);
 }
 
 .neon-glow-text {
@@ -72,13 +81,65 @@ body {
 }
 
 .neon-border-hover {
-  transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.35s ease, box-shadow 0.35s ease, transform 0.35s ease;
+}
+
+.neon-border-hover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(57, 255, 20, 0.08) 48%,
+    rgba(255, 255, 255, 0.07) 50%,
+    rgba(0, 255, 136, 0.06) 52%,
+    transparent 80%
+  );
+  transform: translateX(-120%);
+  transition: transform 0.75s ease;
+  pointer-events: none;
+}
+
+.neon-border-hover:hover::after {
+  transform: translateX(120%);
 }
 
 .neon-border-hover:hover {
-  border-color: rgba(57, 255, 20, 0.6);
-  box-shadow: 0 0 28px rgba(57, 255, 20, 0.18),
-    inset 0 0 18px rgba(0, 255, 136, 0.08);
+  transform: translateY(-2px);
+  border-color: rgba(57, 255, 20, 0.62);
+  box-shadow:
+    0 32px 70px -12px rgba(0, 0, 0, 0.92),
+    0 0 32px rgba(57, 255, 20, 0.2),
+    inset 0 0 22px rgba(0, 255, 136, 0.09);
+}
+
+/* Procedural Fractal Noise Grain */
+.noise-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  opacity: 0.038;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+
+/* Volumetric Light Shafts */
+.volumetric-beam {
+  background: conic-gradient(
+    from 195deg at 50% 0%,
+    transparent 0deg,
+    rgba(57, 255, 20, 0.07) 14deg,
+    rgba(0, 255, 136, 0.04) 24deg,
+    transparent 42deg
+  );
+  filter: blur(28px);
+  pointer-events: none;
+}
+
+/* Cinematic Color Grading */
+.cinematic-grade {
+  filter: contrast(1.06) saturate(1.12);
 }
 
 /* Subtle CRT / Holographic Scanlines */
