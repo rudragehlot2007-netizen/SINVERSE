@@ -12,7 +12,7 @@ const INITIAL_PRELOAD_COUNT = 18;
 
 function getFramePath(index: number): string {
   const num = String(Math.min(TOTAL_FRAMES, Math.max(1, index + 1))).padStart(3, '0');
-  return `/hero-frames/frame-${num}.webp?v=2`;
+  return `/hero-frames/frame-${num}.webp?v=4`;
 }
 
 export function DoomsdayHero() {
@@ -80,13 +80,13 @@ export function DoomsdayHero() {
       const iw = img.naturalWidth;
       const ih = img.naturalHeight;
       const scale = Math.max(cw / iw, ch / ih);
-      // Subtle camera-like zoom tied to scroll progression
-      const progressZoom = 1 + (frameIndex / (TOTAL_FRAMES - 1)) * 0.06;
-      const drawW = iw * scale * progressZoom;
-      const drawH = ih * scale * progressZoom;
+      const drawW = iw * scale;
+      const drawH = ih * scale;
       const dx = (cw - drawW) / 2;
       const dy = (ch - drawH) / 2;
 
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
       ctx.fillStyle = '#030504';
       ctx.fillRect(0, 0, cw, ch);
       ctx.drawImage(img, dx, dy, drawW, drawH);
@@ -187,7 +187,7 @@ export function DoomsdayHero() {
     >
       {/* Static Fallback Background (shown before first frame or under reduced motion) */}
       <img
-        src="/assets/hero-fallback.webp?v=2"
+        src="/assets/hero-fallback.webp?v=4"
         alt="SINVERSE DOOMSDAY wasteland horizon"
         className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-500 ${
           !reducedMotion && firstFrameReady ? 'opacity-0' : 'opacity-100'
